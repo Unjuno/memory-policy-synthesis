@@ -93,6 +93,23 @@ Agent instructions are in [`AGENTS.md`](AGENTS.md). A permitted candidate edit i
 
 The next milestone is a carefully audited **custom kernel decision-interface patch** and a demonstrated return path to stock MGLRU. That patch does not yet exist in this repository.
 
+## 4. Offline page-victim simulator (v1)
+
+A separate, unprivileged research track now evaluates **per-page eviction decisions**
+rather than proactive cgroup requests. See [simulator design and initial results](docs/SIMULATOR.md).
+It does not alter the existing stage-0 candidate or the Linux kernel.
+
+```bash
+make check
+make formal
+make simulate       # fixed-budget search; writes results/sim-v1.json
+make capacity       # frozen candidate; writes results/capacity-v1.json
+make native-bench   # seven C decision-time samples; no kernel changes
+```
+
+The checked-in simulator candidate is simulation-only, not production-ready.
+Results are modeled costs, not measured Linux latency or physical RAM savings.
+
 ## Licensing and publication
 
 This repository contains no open-source license. Its GitHub visibility is managed in repository settings. Choose a license before inviting third-party reuse; set visibility to Private if public access was not intended.
