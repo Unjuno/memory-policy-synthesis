@@ -17,5 +17,16 @@ formal: generate
 	@command -v lean >/dev/null || (echo 'Lean 4 is not installed; formal check UNVERIFIED' >&2; exit 1)
 	LEAN_PATH=formal lean -o formal/MemoryPolicy.olean formal/MemoryPolicy.lean
 	LEAN_PATH=formal lean formal/Candidate.lean
+	lean formal/VictimSelection.lean
 clean:
 	rm -rf build formal/*.olean formal/*.ilean
+
+.PHONY: simulate capacity native-bench
+simulate:
+	$(PYTHON) -m sim.optimize --budget 32 --events 2400
+capacity:
+	$(PYTHON) -m sim.capacity
+native-bench:
+	$(PYTHON) -m sim.generate
+	$(CC) -O3 -std=c11 -Wall -Wextra -Werror -Ibuild sim/policy.c sim/bench_native.c -o build/sim_bench
+	./build/sim_bench

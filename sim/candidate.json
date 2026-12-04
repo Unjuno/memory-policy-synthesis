@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "status": "simulation-only; do not deploy to kernel",
+  "weights": [0, 8, 44, 29],
+  "selection": "local search on frozen training split, budget 32, seed 20261205"
+}

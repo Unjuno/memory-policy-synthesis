@@ -35,3 +35,18 @@ Record artifacts, time, kernel commit, hardware/clock, swap codec, p95 and PSI, 
 - **G3 (future):** independent kernel-policy replacement passes reviewer audit, lock analysis, state migration and rollback failure injection.
 
 Never claim that passing G0 or G1 establishes SOTA, production readiness or full MGLRU replacement.
+
+## Offline page-victim simulator (independent research track)
+
+- Simulator files are under `sim/`; do not confuse this track with the stage-0
+  `policies/candidate.json` proactive-reclaim DSL.
+- `sim/candidate.json` is the frozen result of the v1 training search.
+  Do not edit it in order to make the published v1 held-out numbers look better.
+  Use new development and final-evaluation seeds for the next research round.
+- Keep the LRU, CLOCK and Belady comparators, cost assumptions, trace hashes,
+  capacity grid and equal-budget comparison explicit. A simplified LRU is not MGLRU.
+- Run `make check`, `make formal`, `make simulate`, `make capacity` and
+  `make native-bench`. The new Lean proof establishes abstract index bounds and
+  empty-set/fallback behavior only, not correctness of C or Linux.
+- Do not deploy the simulator C policy into a kernel without a separate audited
+  adapter, real Linux trace validation and fault injection.
